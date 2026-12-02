@@ -17,7 +17,7 @@ profile:
     - "인프라 운영으로 커리어를 시작해, 개발과 운영을 함께 이해하는 시야를 갖추고 있습니다"
   resume: ""
   links:
-    - { label: Email, icon: fas fa-envelope, url: "" }
+    - { label: "jdes456@daum.net", icon: fas fa-envelope, url: "mailto:jdes456@daum.net" }
     - { label: GitHub, icon: fab fa-github, url: "https://github.com/hpoong" }
     - { label: Blog, icon: fas fa-pen-nib, url: "/" }
 
