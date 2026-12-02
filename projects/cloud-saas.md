@@ -21,20 +21,17 @@ permalink: /projects/cloud-saas/
 
 ## 주요 개발 내용
 
-- **Angular 기반 대시보드의 React 통합**
+- **Angular 기반 MES 화면의 React 통합**
   - Angular 컴포넌트를 Web Component로 변환하여 React 환경에서 재사용 가능한 구조로 구성
   - EventBridge와 RouterAdapter를 적용해 Angular와 React 간 이벤트 및 라우팅 연동
-- **FactorySol MES 연동 기능 개발**
-  - 공통 Angular 모듈을 FactorySol MES에 적용할 수 있도록 기존 백엔드 API 및 서비스 로직과 연동
-  - 사용자 권한, 메뉴 정보 등 기존 MES의 인증·인가 및 화면 접근 체계와 연계하여 통합 동작하도록 구성
 - **공통 모듈 배포 체계 구축**
-  - 공통 라이브러리와 FactorySol MES 모듈을 패키징하여 JFrog Repository에 배포
+  - 공통 라이브러리와 MES 모듈을 패키징하여 JFrog Repository에 배포
   - 배포 아티팩트가 과도하게 누적되지 않도록 주기적으로 최근 태그 7개만 유지하는 정리 배치 개발
 - **고객사별 멀티테넌트 구조 적용**
   - PostgreSQL Schema 기반으로 고객사별 데이터를 분리하여 독립적인 데이터 관리 구조 구성
   - MSA 서비스 영역도 고객사 단위로 분리하여 고객사별 기능과 데이터를 독립적으로 운영
-- **FactorySol MES 전환 및 데이터 마이그레이션**
-  - Angular → React 래핑 구조를 기반으로 FactorySol MES를 Cloud SaaS 환경에 배포
+- **MES의 Cloud SaaS 전환 및 데이터 마이그레이션**
+  - React에 통합한 MES를 Cloud SaaS 환경에 배포
   - pgloader를 활용해 MariaDB 데이터를 PostgreSQL로 마이그레이션하고 데이터 검증 수행
 
 ## PostgreSQL Schema 기반 멀티 테넌시 아키텍처 설계 및 Connection 구조 개선
