@@ -1,0 +1,61 @@
+/* 시리즈 글 하단 이전 / 다음 편 버튼 (_includes/series-nav.html) */
+
+$sn-border: color-mix(in srgb, var(--text-color) 18%, transparent);
+
+.series-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 2.5rem 0 1rem;
+  word-break: keep-all;
+}
+
+.series-nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid $sn-border;
+  border-radius: 0.75rem;
+  text-decoration: none !important;
+  border-bottom: 1px solid $sn-border !important;
+  transition: border-color 0.15s, background-color 0.15s;
+
+  &.is-next {
+    text-align: right;
+  }
+
+  &.is-empty {
+    border: 0 !important;
+  }
+
+  &:not(.is-empty):hover {
+    border-color: var(--link-color) !important;
+    background-color: color-mix(in srgb, var(--link-color) 6%, transparent);
+  }
+}
+
+.series-nav-label {
+  font-size: 0.8rem;
+  color: var(--text-muted-color);
+}
+
+.series-nav-title {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+@media (max-width: 576px) {
+  .series-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .series-nav-item.is-empty {
+    display: none;
+  }
+}
+
+/* 시리즈 버튼이 있는 글에서는 테마 기본 이전/다음 글(OLDER / NEWER)을 숨겨 중복을 없앤다 */
+body:has(.series-nav) .post-navigation {
+  display: none !important;
+}

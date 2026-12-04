@@ -1,0 +1,23 @@
+{%- comment -%}
+  시리즈 글 하단의 이전 / 다음 편 버튼.
+  사용: {% include series-nav.html prev_url="/posts/a/" prev_title="(1) 제목" next_url="/posts/c/" next_title="(3) 제목" %}
+  첫 편은 prev_*, 마지막 편은 next_* 를 생략한다.
+{%- endcomment -%}
+<nav class="series-nav" aria-label="시리즈 이동">
+  {%- if include.prev_url %}
+  <a class="series-nav-item is-prev" href="{{ include.prev_url | relative_url }}">
+    <span class="series-nav-label"><i class="fas fa-arrow-left"></i> 이전 편</span>
+    <span class="series-nav-title">{{ include.prev_title }}</span>
+  </a>
+  {%- else %}
+  <span class="series-nav-item is-empty"></span>
+  {%- endif %}
+  {%- if include.next_url %}
+  <a class="series-nav-item is-next" href="{{ include.next_url | relative_url }}">
+    <span class="series-nav-label">다음 편 <i class="fas fa-arrow-right"></i></span>
+    <span class="series-nav-title">{{ include.next_title }}</span>
+  </a>
+  {%- else %}
+  <span class="series-nav-item is-empty"></span>
+  {%- endif %}
+</nav>
